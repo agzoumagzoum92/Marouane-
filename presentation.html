@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفينيقيون والقرطاجيون - عرض تقديمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 4px solid #d4af37;
+            padding-bottom: 20px;
+        }
+
+        .slide-title {
+            font-size: 3em;
+            color: #1e3c72;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide-subtitle {
+            font-size: 1.5em;
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .slide-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .content-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #2a5298;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(180deg, #d4af37 0%, #f4d03f 100%);
+            border-radius: 4px;
+        }
+
+        .bullet-list {
+            list-style: none;
+            padding-right: 20px;
+        }
+
+        .bullet-list li {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 15px;
+            padding-right: 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .bullet-list li::before {
+            content: '◆';
+            color: #d4af37;
+            font-size: 1.2em;
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .column {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .column h3 {
+            font-size: 1.8em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .comparison-table td {
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            font-size: 1.2em;
+            background: white;
+        }
+
+        .comparison-table tr:nth-child(even) td {
+            background: #f9f9f9;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 700;
+            color: #2a5298;
+            background: #f0f4f8 !important;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .timeline-date {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.2em;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: #f5f7fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 4px solid #d4af37;
+        }
+
+        .timeline-content h4 {
+            color: #1e3c72;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 6px solid #d4af37;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight-box h3 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .highlight-box p {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            color: #1e3c72;
+            font-size: 1.1em;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-slide {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .intro-slide .slide-title {
+            color: white;
+            font-size: 4em;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .intro-slide .slide-subtitle {
+            font-size: 2em;
+            color: #d4af37;
+            margin-bottom: 50px;
+        }
+
+        .intro-slide .intro-description {
+            font-size: 1.5em;
+            max-width: 800px;
+            line-height: 1.8;
+            margin: 0 auto;
+            color: #e0e0e0;
+        }
+
+        .map-container {
+            background: #f5f7fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .icon-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .icon-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-item .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .icon-item h4 {
+            color: #1e3c72;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .icon-item p {
+            color: #666;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+                height: 90vh;
+            }
+
+            .slide-title {
+                font-size: 2em;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-button {
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: مقدمة -->
+        <div class="slide active intro-slide">
+            <h1 class="slide-title">الفينيقيون والقرطاجيون</h1>
+            <h2 class="slide-subtitle">حضارات البحر الأبيض المتوسط العريقة</h2>
+            <p class="intro-description">
+                رحلة عبر التاريخ لاستكشاف حضارتين عظيمتين شكلتا تاريخ المغرب القديم والبحر الأبيض المتوسط
+            </p>
+        </div>
+
+        <!-- Slide 2: مقدمة تاريخية -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">مقدمة تاريخية</h1>
+                <p class="slide-subtitle">المغرب القديم ومهد الحضارات</p>
+            </div>
+            <div class="slide-content">
+                <div class="highlight-box">
+                    <h3>المغرب القديم: ملتقى الحضارات</h3>
+                    <p>
+                        كان المغرب القديم مركزاً حضارياً مهماً شهد تلاقح ثقافات عظيمة. التقى فيه الفينيقيون القادمون من الشرق مع القرطاجيين والشعوب الأمازيغية الأصلية، مما أدى إلى نشوء حضارة فريدة غنية بالتنوع الثقافي والتجاري.
+                    </p>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">أهمية المنطقة</h2>
+                    <ul class="bullet-list">
+                        <li>موقع استراتيجي على البحر الأبيض المتوسط</li>
+                        <li>نقطة التقاء طرق التجارة البحرية والبرية</li>
+                        <li>ثروات طبيعية وفيرة (معادن، أخشاب، منتجات زراعية)</li>
+                        <li>تنوع ثقافي وحضاري فريد</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: الفينيقيون - الأصل والنشأة -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">الفينيقيون</h1>
+                <p class="slide-subtitle">أصل الحضارة ونشأتها</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-section">
+                    <h2 class="section-title">من هم الفينيقيون؟</h2>
+                    <ul class="bullet-list">
+                        <li>شعب سامي قديم من منطقة فينيقيا (لبنان الحالي وسواحل سوريا)</li>
+                        <li>عُرفوا بمهارتهم البحرية والتجارية الفائقة</li>
+                        <li>أسسوا مستعمرات ومراكز تجارية على سواحل البحر المتوسط</li>
+                        <li>ازدهرت حضارتهم بين 1500-300 قبل الميلاد</li>
+                    </ul>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">1500 ق.م</div>
+                        <div class="timeline-content">
+                            <h4>بداية الحضارة الفينيقية</h4>
+                            <p>نشأة المدن الفينيقية الكبرى: صور، صيدا، جبيل</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">1200 ق.م</div>
+                        <div class="timeline-content">
+                            <h4>التوسع البحري</h4>
+                            <p>بداية التوسع التجاري في البحر المتوسط وتأسيس المستعمرات</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">814 ق.م</div>
+                        <div class="timeline-content">
+                            <h4>تأسيس قرطاج</h4>
+                            <p>الأميرة عليسة (ديدون) تؤسس مدينة قرطاج في تونس الحالية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: إنجازات الفينيقيين -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">إنجازات الفينيقيين</h1>
+                <p class="slide-subtitle">إسهامات خالدة في الحضارة الإنسانية</p>
+            </div>
+            <div class="slide-content">
+                <div class="icon-grid">
+                    <div class="icon-item">
+                        <div class="icon">📝</div>
+                        <h4>الأبجدية الفينيقية</h4>
+                        <p>اختراع أول أبجدية صوتية في التاريخ (22 حرفاً)، أساس معظم الأبجديات الحديثة</p>
+                    </div>
+                    <div class="icon-item">
+                        <div class="icon">⛵</div>
+                        <h4>الملاحة البحرية</h4>
+                        <p>بناء سفن متطورة وإتقان فن الملاحة باستخدام النجوم</p>
+                    </div>
+                    <div class="icon-item">
+                        <div class="icon">🎨</div>
+                        <h4>الصبغة الأرجوانية</h4>
+                        <p>إنتاج الصبغة الأرجوانية الثمينة من الحلزون البحري</p>
+                    </div>
+                    <div class="icon-item">
+                        <div class="icon">💼</div>
+                        <h4>التجارة الدولية</h4>
+                        <p>إنشاء شبكة تجارية واسعة عبر البحر المتوسط</p>
+                    </div>
+                    <div class="icon-item">
+                        <div class="icon">🏺</div>
+                        <h4>الصناعات الحرفية</h4>
+                        <p>إتقان صناعة الزجاج والفخار والمجوهرات</p>
+                    </div>
+                    <div class="icon-item">
+                        <div class="icon">🏛️</div>
+                        <h4>العمارة والبناء</h4>
+                        <p>بناء موانئ ومدن محصنة متطورة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: القرطاجيون - النشأة والتوسع -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">القرطاجيون</h1>
+                <p class="slide-subtitle">من مستعمرة فينيقية إلى إمبراطورية عظمى</p>
+            </div>
+            <div class="slide-content">
+                <div class="highlight-box">
+                    <h3>نشأة قرطاج</h3>
+                    <p>
+                        أسست الأميرة الفينيقية عليسة (ديدون) مدينة قرطاج عام 814 ق.م في موقع استراتيجي على الساحل التونسي. تحولت قرطاج من مستعمرة فينيقية صغيرة إلى قوة بحرية وتجارية عظمى سيطرت على غرب البحر المتوسط.
+                    </p>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">مراحل التوسع القرطاجي</h2>
+                    <ul class="bullet-list">
+                        <li>القرن 8-6 ق.م: تأسيس المدينة وبناء القوة البحرية</li>
+                        <li>القرن 6-4 ق.م: السيطرة على شمال أفريقيا وصقلية وسردينيا</li>
+                        <li>القرن 4-3 ق.م: الصراع مع الإغريق والرومان</li>
+                        <li>توسع النفوذ في المغرب القديم وإقامة علاقات مع الأمازيغ</li>
+                    </ul>
+                </div>
+
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        🗺️ خريطة الإمبراطورية القرطاجية<br>
+                        (شمال أفريقيا - إسبانيا - صقلية - سردينيا)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: الحياة الاقتصادية والاجتماعية -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">الحياة الاقتصادية والاجتماعية</h1>
+                <p class="slide-subtitle">ازدهار التجارة والثقافة</p>
+            </div>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div class="column">
+                        <h3>الفينيقيون</h3>
+                        <ul class="bullet-list">
+                            <li>التجارة البحرية (الأخشاب، المعادن، الصبغة)</li>
+                            <li>صناعة الزجاج والفخار الفاخر</li>
+                            <li>إنتاج الأقمشة المصبوغة</li>
+                            <li>تجارة العاج والمعادن الثمينة</li>
+                            <li>بناء السفن التجارية</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>القرطاجيون</h3>
+                        <ul class="bullet-list">
+                            <li>الزراعة المتطورة (الزيتون، التين، الحبوب)</li>
+                            <li>الصناعات الجلدية والخزف</li>
+                            <li>تجارة الذهب والعبيد</li>
+                            <li>صناعة الأسلحة والدروع</li>
+                            <li>بناء الموانئ التجارية</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">التأثير الثقافي في المغرب القديم</h2>
+                    <ul class="bullet-list">
+                        <li>انتشار الأبجدية الفينيقية وتطور الكتابة</li>
+                        <li>تقنيات زراعية متقدمة (الري، زراعة الزيتون)</li>
+                        <li>عادات وتقاليد (الحناء، الكحل، أنماط اللباس)</li>
+                        <li>فنون العمارة والبناء</li>
+                        <li>التبادل الثقافي مع الأمازيغ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: مقارنة بين الفينيقيين والقرطاجيين -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">مقارنة شاملة</h1>
+                <p class="slide-subtitle">الفينيقيون مقابل القرطاجيون</p>
+            </div>
+            <div class="slide-content">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>وجه المقارنة</th>
+                            <th>الفينيقيون</th>
+                            <th>القرطاجيون</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الأصل والنشأة</td>
+                            <td>من فينيقيا (لبنان وسوريا الحالية)</td>
+                            <td>مستعمرة فينيقية في شمال أفريقيا</td>
+                        </tr>
+                        <tr>
+                            <td>الفترة الزمنية</td>
+                            <td>1500-300 ق.م</td>
+                            <td>814-146 ق.م</td>
+                        </tr>
+                        <tr>
+                            <td>النشاط الرئيسي</td>
+                            <td>التجارة البحرية والصناعات الحرفية</td>
+                            <td>التجارة والزراعة والقوة العسكرية</td>
+                        </tr>
+                        <tr>
+                            <td>المدن الرئيسية</td>
+                            <td>صور، صيدا، جبيل، أرواد</td>
+                            <td>قرطاج، أوتيكا، هيبو</td>
+                        </tr>
+                        <tr>
+                            <td>الإنجاز الأبرز</td>
+                            <td>اختراع الأبجدية الصوتية</td>
+                            <td>بناء إمبراطورية بحرية عظمى</td>
+                        </tr>
+                        <tr>
+                            <td>التأثير الثقافي</td>
+                            <td>نشر الأبجدية والتجارة</td>
+                            <td>التأثير في شمال أفريقيا والأمازيغ</td>
+                        </tr>
+                        <tr>
+                            <td>سبب الانحدار</td>
+                            <td>الغزوات الأجنبية وصعود قرطاج</td>
+                            <td>الحروب البونية مع روما</td>
+                        </tr>
+                        <tr>
+                            <td>النهاية</td>
+                            <td>الاندماج في حضارات أخرى</td>
+                            <td>تدمير قرطاج عام 146 ق.م</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 8: التدهور والنهاية -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">التدهور والنهاية</h1>
+                <p class="slide-subtitle">سقوط الحضارتين العظيمتين</p>
+            </div>
+            <div class="slide-content">
+                <div class="content-section">
+                    <h2 class="section-title">ضعف الفينيقيين</h2>
+                    <ul class="bullet-list">
+                        <li>الغزوات الآشورية والبابلية على المدن الفينيقية (القرن 8-6 ق.م)</li>
+                        <li>الاحتلال الفارسي لفينيقيا (539 ق.م)</li>
+                        <li>فقدان الاستقلال السياسي والاقتصادي</li>
+                        <li>صعود قرطاج كقوة بديلة في غرب المتوسط</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">نهاية القرطاجيين</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">264-241 ق.م</div>
+                            <div class="timeline-content">
+                                <h4>الحرب البونية الأولى</h4>
+                                <p>صراع مع روما على صقلية، انتهى بخسارة قرطاج</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">218-201 ق.م</div>
+                            <div class="timeline-content">
+                                <h4>الحرب البونية الثانية</h4>
+                                <p>حملة هانيبال الشهيرة على روما، انتهت بهزيمة قرطاج</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">149-146 ق.م</div>
+                            <div class="timeline-content">
+                                <h4>الحرب البونية الثالثة</h4>
+                                <p>حصار وتدمير قرطاج بالكامل على يد الرومان</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>الاحتلال الروماني</h3>
+                    <p>
+                        بعد سقوط قرطاج عام 146 ق.م، سيطر الرومان على شمال أفريقيا بما في ذلك المغرب القديم. انتهى عصر الهيمنة الفينيقية-القرطاجية، لكن تأثيرهم الثقافي والحضاري استمر لقرون.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: الخاتمة والعبر -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">الخاتمة والعبر التاريخية</h1>
+                <p class="slide-subtitle">إرث خالد عبر العصور</p>
+            </div>
+            <div class="slide-content">
+                <div class="highlight-box">
+                    <h3>الإرث الحضاري</h3>
+                    <p>
+                        رغم سقوط الحضارتين الفينيقية والقرطاجية، إلا أن إرثهما الحضاري لا يزال حياً حتى اليوم. الأبجدية التي نستخدمها، تقنيات الملاحة، الممارسات التجارية، والعديد من العادات الثقافية في شمال أفريقيا تعود جذورها إلى هذه الحضارات العظيمة.
+                    </p>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">أهمية دراسة هذه الحضارات</h2>
+                    <ul class="bullet-list">
+                        <li>فهم جذور الحضارة المغربية والشمال أفريقية</li>
+                        <li>تقدير التنوع الثقافي والتلاقح الحضاري</li>
+                        <li>الاستفادة من الإنجازات التقنية والتجارية</li>
+                        <li>دراسة أسباب صعود وسقوط الحضارات</li>
+                        <li>الحفاظ على التراث الأثري والثقافي</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">العبر المستفادة</h2>
+                    <ul class="bullet-list">
+                        <li>أهمية الابتكار والإبداع في بناء الحضارات</li>
+                        <li>دور التجارة والانفتاح في الازدهار الاقتصادي</li>
+                        <li>قيمة التبادل الثقافي والتعايش بين الشعوب</li>
+                        <li>خطر الصراعات العسكرية على استقرار الحضارات</li>
+                        <li>أهمية الحفاظ على الهوية الثقافية والتراث</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>رسالة ختامية</h3>
+                    <p>
+                        الفينيقيون والقرطاجيون لم يكونوا مجرد تجار وبحارة، بل كانوا بناة حضارة ورواد ابتكار. إرثهم يذكرنا بأن الحضارات العظيمة تُبنى على العلم والعمل والانفتاح على الآخر، وأن التاريخ يعلمنا دروساً قيمة لبناء مستقبل أفضل.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: شكراً -->
+        <div class="slide intro-slide">
+            <h1 class="slide-title">شكراً لحسن استماعكم</h1>
+            <h2 class="slide-subtitle">الفينيقيون والقرطاجيون</h2>
+            <p class="intro-description">
+                حضارات عظيمة تركت بصمة خالدة في تاريخ الإنسانية
+            </p>
+            <div style="margin-top: 50px; font-size: 1.2em; color: #d4af37;">
+                <p>💡 للمزيد من المعلومات، يمكنكم زيارة المتاحف الأثرية</p>
+                <p>📚 ومراجعة المصادر التاريخية المتخصصة</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">السابق ◄</button>
+            <span class="slide-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+            </span>
+            <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">التالي ►</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                changeSlide(e.key === 'ArrowRight' ? -1 : 1); // Reversed for RTL
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
